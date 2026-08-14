@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Feel Free — Stream movies, series, and originals. Unlimited entertainment, zero limits.">
+  <title>Feel Free — Stream Without Limits</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .hero__bg-gradient {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(124,58,237,0.25) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 30%, rgba(236,72,153,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(6,182,212,0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0a1a 0%, #06060f 100%);
+    }
+    .hero__bg-gradient::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-hero);
+    }
+    .hero__poster-float {
+      position: absolute;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      animation: float 6s ease-in-out infinite;
+      opacity: 0.7;
+      transition: opacity var(--transition-base);
+    }
+    .hero__poster-float:hover { opacity: 1; }
+    .hero__poster-float:nth-child(1) {
+      top: 15%; right: 5%; width: 180px;
+      animation-delay: 0s;
+    }
+    .hero__poster-float:nth-child(2) {
+      top: 35%; right: 20%; width: 150px;
+      animation-delay: 1s;
+    }
+    .hero__poster-float:nth-child(3) {
+      top: 55%; right: 8%; width: 160px;
+      animation-delay: 2s;
+    }
+    .continue-info {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 2;
+    }
+    .continue-info__title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .continue-info__episode {
+      font-size: 0.7rem;
+      color: var(--color-text-muted);
+    }
+    @media (max-width: 768px) {
+      .hero__poster-float { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <a href="index.html" class="nav__logo">
+      <div class="nav__logo-icon">▶</div>
+      <div class="nav__logo-text">Feel <span>Free</span></div>
+    </a>
+
+    <div class="nav__links">
+      <a href="index.html" class="nav__link active">Home</a>
+      <a href="search.html" class="nav__link">Explore</a>
+      <a href="mylist.html" class="nav__link">My List</a>
+      <a href="subscription.html" class="nav__link">Premium</a>
+    </div>
+
+    <div class="nav__actions">
+      <a href="search.html" class="nav__search-btn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </a>
+      <a href="profiles.html" class="nav__profile" id="nav-profile">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#7C3AED,#EC4899);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;">A</div>
+      </a>
+      <button class="nav__mobile-toggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <div class="hero__bg-gradient"></div>
+      <!-- Floating posters -->
+      <div class="hero__poster-float">
+        <img src="https://picsum.photos/seed/hero1/180/270" alt="" loading="lazy">
+      </div>
+      <div class="hero__poster-float">
+        <img src="https://picsum.photos/seed/hero2/150/225" alt="" loading="lazy">
+      </div>
+      <div class="hero__poster-float">
+        <img src="https://picsum.photos/seed/hero3/160/240" alt="" loading="lazy">
+      </div>
+    </div>
+
+    <div class="hero__content animate-fadeInUp">
+      <div class="hero__badge">
+        <span class="hero__badge-dot"></span>
+        NEW ORIGINAL SERIES
+      </div>
+      <h1 class="hero__title">The Last<br>Frontier</h1>
+      <div class="hero__meta">
+        <span class="hero__meta-item hero__rating">★ 9.2</span>
+        <span class="hero__meta-item">2024</span>
+        <span class="hero__meta-item">2h 18m</span>
+        <span class="hero__meta-item" style="background:rgba(124,58,237,0.2);padding:2px 8px;border-radius:4px;font-size:0.7rem;font-weight:600;">4K HDR</span>
+      </div>
+      <p class="hero__description">
+        In a world where the boundaries between reality and technology blur, one astronaut's journey to the edge of the universe reveals the greatest mystery of all — what it means to be human.
+      </p>
+      <div class="hero__actions">
+        <a href="player.html" class="btn btn--primary btn--lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Play Now
+        </a>
+        <a href="movie.html" class="btn btn--secondary btn--lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          More Info
+        </a>
+        <button class="btn btn--secondary btn--icon" aria-label="Add to My List" onclick="showNotification('Added to My List!')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Continue Watching -->
+  <section class="content-section" id="continue-watching">
+    <div class="content-section__header">
+      <h2 class="content-section__title">Continue Watching</h2>
+      <a href="#" class="content-section__see-all">See All →</a>
+    </div>
+    <div class="content-row">
+      <div class="card card--continue" data-href="player.html">
+        <img class="card__poster" src="https://picsum.photos/seed/cw1/300/169" alt="Echoes of Tomorrow" loading="lazy">
+        <div class="continue-info">
+          <div class="continue-info__title">Echoes of Tomorrow</div>
+          <div class="continue-info__episode">S2 E5 · 32 min left</div>
+        </div>
+        <div class="card__progress"><div class="card__progress-bar" style="width:65%"></div></div>
+        <div class="card__play-btn">▶</div>
+      </div>
+      <div class="card card--continue" data-href="player.html">
+        <img class="card__poster" src="https://picsum.photos/seed/cw2/300/169" alt="Neon City" loading="lazy">
+        <div class="continue-info">
+          <div class="continue-info__title">Neon City</div>
+          <div class="continue-info__episode">S1 E8 · 45 min left</div>
+        </div>
+        <div class="card__progress"><div class="card__progress-bar" style="width:30%"></div></div>
+        <div class="card__play-btn">▶</div>
+      </div>
+      <div class="card card--continue" data-href="player.html">
+        <img class="card__poster" src="https://picsum.photos/seed/cw3/300/169" alt="The Deep Blue" loading="lazy">
+        <div class="continue-info">
+          <div class="continue-info__title">The Deep Blue</div>
+          <div class="continue-info__episode">1h 12 min left</div>
+        </div>
+        <div class="card__progress"><div class="card__progress-bar" style="width:50%"></div></div>
+        <div class="card__play-btn">▶</div>
+      </div>
+      <div class="card card--continue" data-href="player.html">
+        <img class="card__poster" src="https://picsum.photos/seed/cw4/300/169" alt="Phantom Protocol" loading="lazy">
+        <div class="continue-info">
+          <div class="continue-info__title">Phantom Protocol</div>
+          <div class="continue-info__episode">S3 E2 · 18 min left</div>
+        </div>
+        <div class="card__progress"><div class="card__progress-bar" style="width:82%"></div></div>
+        <div class="card__play-btn">▶</div>
+      </div>
+      <div class="card card--continue" data-href="player.html">
+        <img class="card__poster" src="https://picsum.photos/seed/cw5/300/169" alt="Wild Horizons" loading="lazy">
+        <div class="continue-info">
+          <div class="continue-info__title">Wild Horizons</div>
+          <div class="continue-info__episode">S1 E3 · 55 min left</div>
+        </div>
+        <div class="card__progress"><div class="card__progress-bar" style="width:20%"></div></div>
+        <div class="card__play-btn">▶</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Now -->
+  <section class="content-section" id="trending">
+    <div class="content-section__header">
+      <h2 class="content-section__title">🔥 Trending Now</h2>
+      <a href="search.html" class="content-section__see-all">See All →</a>
+    </div>
+    <div class="content-row stagger">
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/t1/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Shadow Walker</div><div class="card__meta"><span>★ 8.7</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/t2/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Crimson Tide</div><div class="card__meta"><span>★ 9.1</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/t3/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Lunar Eclipse</div><div class="card__meta"><span>★ 8.4</span><span>2023</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/t4/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">The Architect</div><div class="card__meta"><span>★ 8.9</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/t5/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Velocity</div><div class="card__meta"><span>★ 7.8</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/t6/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Ghost Protocol</div><div class="card__meta"><span>★ 8.2</span><span>2023</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/t7/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Northern Lights</div><div class="card__meta"><span>★ 9.0</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/t8/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Rogue Signal</div><div class="card__meta"><span>★ 8.5</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+    </div>
+  </section>
+
+  <!-- Feel Free Originals -->
+  <section class="content-section" id="originals">
+    <div class="content-section__header">
+      <h2 class="content-section__title">✨ Feel Free Originals</h2>
+      <a href="search.html" class="content-section__see-all">See All →</a>
+    </div>
+    <div class="content-row stagger">
+      <a href="movie.html" class="card card--featured"><img class="card__poster" src="https://picsum.photos/seed/o1/350/220" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">The Forgotten Kingdom</div><div class="card__meta"><span>★ 9.3</span><span>Original</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card card--featured"><img class="card__poster" src="https://picsum.photos/seed/o2/350/220" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Quantum Leap</div><div class="card__meta"><span>★ 8.8</span><span>Original</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card card--featured"><img class="card__poster" src="https://picsum.photos/seed/o3/350/220" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Midnight Bloom</div><div class="card__meta"><span>★ 9.0</span><span>Original</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card card--featured"><img class="card__poster" src="https://picsum.photos/seed/o4/350/220" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Edge of Eternity</div><div class="card__meta"><span>★ 8.6</span><span>Original</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card card--featured"><img class="card__poster" src="https://picsum.photos/seed/o5/350/220" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Vortex</div><div class="card__meta"><span>★ 8.9</span><span>Original</span></div></div><div class="card__play-btn">▶</div></a>
+    </div>
+  </section>
+
+  <!-- New Releases -->
+  <section class="content-section" id="new-releases">
+    <div class="content-section__header">
+      <h2 class="content-section__title">🎬 New Releases</h2>
+      <a href="search.html" class="content-section__see-all">See All →</a>
+    </div>
+    <div class="content-row stagger">
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/n1/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Inferno Rising</div><div class="card__meta"><span>★ 7.9</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/n2/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">The Silent Code</div><div class="card__meta"><span>★ 8.3</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/n3/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Aurora Borealis</div><div class="card__meta"><span>★ 8.7</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/n4/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Steel Heart</div><div class="card__meta"><span>★ 7.5</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/n5/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Ocean's Whisper</div><div class="card__meta"><span>★ 8.1</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/n6/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Dark Matter</div><div class="card__meta"><span>★ 8.8</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/n7/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">The Verdict</div><div class="card__meta"><span>★ 9.2</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+    </div>
+  </section>
+
+  <!-- Action & Adventure -->
+  <section class="content-section" id="action">
+    <div class="content-section__header">
+      <h2 class="content-section__title">💥 Action & Adventure</h2>
+      <a href="search.html" class="content-section__see-all">See All →</a>
+    </div>
+    <div class="content-row stagger">
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/a1/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Thunder Strike</div><div class="card__meta"><span>★ 8.0</span><span>2023</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/a2/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">War Machine</div><div class="card__meta"><span>★ 7.6</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/a3/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Outlaw</div><div class="card__meta"><span>★ 8.4</span><span>2023</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/a4/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Skyfall Legacy</div><div class="card__meta"><span>★ 8.9</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/a5/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Titan Force</div><div class="card__meta"><span>★ 7.3</span><span>2023</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/a6/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">The Last Stand</div><div class="card__meta"><span>★ 8.1</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+    </div>
+  </section>
+
+  <!-- Sci-Fi & Fantasy -->
+  <section class="content-section" id="scifi">
+    <div class="content-section__header">
+      <h2 class="content-section__title">🚀 Sci-Fi & Fantasy</h2>
+      <a href="search.html" class="content-section__see-all">See All →</a>
+    </div>
+    <div class="content-row stagger">
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/sf1/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Nebula Rising</div><div class="card__meta"><span>★ 9.1</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/sf2/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Chrono Wars</div><div class="card__meta"><span>★ 8.5</span><span>2023</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/sf3/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">The Wanderer</div><div class="card__meta"><span>★ 8.8</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/sf4/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Digital Horizon</div><div class="card__meta"><span>★ 7.9</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/sf5/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Starborn</div><div class="card__meta"><span>★ 9.0</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/sf6/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Rift Walker</div><div class="card__meta"><span>★ 8.3</span><span>2023</span></div></div><div class="card__play-btn">▶</div></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__content">
+      <div>
+        <div class="footer__col-title">Company</div>
+        <a href="#" class="footer__link">About Us</a>
+        <a href="#" class="footer__link">Careers</a>
+        <a href="#" class="footer__link">Press</a>
+        <a href="#" class="footer__link">Blog</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Support</div>
+        <a href="#" class="footer__link">Help Center</a>
+        <a href="#" class="footer__link">Contact Us</a>
+        <a href="#" class="footer__link">Accessibility</a>
+        <a href="#" class="footer__link">Devices</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Legal</div>
+        <a href="#" class="footer__link">Terms of Service</a>
+        <a href="#" class="footer__link">Privacy Policy</a>
+        <a href="#" class="footer__link">Cookie Preferences</a>
+        <a href="#" class="footer__link">Licenses</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Follow Us</div>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Twitter">𝕏</a>
+          <a href="#" class="footer__social-link" aria-label="Instagram">📷</a>
+          <a href="#" class="footer__social-link" aria-label="YouTube">▶</a>
+          <a href="#" class="footer__social-link" aria-label="Discord">💬</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2024 Feel Free. All rights reserved.</span>
+      <span>Made with 💜 for entertainment lovers</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

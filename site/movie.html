@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Movie details — watch trailers, read synopsis, explore cast and find similar titles on Feel Free.">
+  <title>The Last Frontier — Feel Free</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .movie-detail__backdrop-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: linear-gradient(135deg, #1a0533 0%, #0d1b2a 50%, #1b2838 100%);
+    }
+    .detail-tabs {
+      display: flex;
+      gap: var(--space-xl);
+      padding: 0 var(--content-padding);
+      margin-bottom: var(--space-xl);
+      border-bottom: var(--border-subtle);
+    }
+    .detail-tab {
+      padding: var(--space-md) 0;
+      font-size: var(--font-size-sm);
+      font-weight: 500;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all var(--transition-fast);
+    }
+    .detail-tab:hover { color: var(--color-text-secondary); }
+    .detail-tab.active {
+      color: var(--color-text-primary);
+      border-bottom-color: var(--color-primary);
+    }
+    .episodes-list {
+      padding: 0 var(--content-padding);
+      margin-bottom: var(--space-3xl);
+    }
+    .episode-card {
+      display: flex;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      border-radius: var(--radius-lg);
+      transition: background var(--transition-fast);
+      cursor: pointer;
+      align-items: center;
+    }
+    .episode-card:hover {
+      background: var(--color-bg-glass);
+    }
+    .episode-card__num {
+      font-family: var(--font-primary);
+      font-size: var(--font-size-2xl);
+      font-weight: 700;
+      color: var(--color-text-dim);
+      min-width: 40px;
+      text-align: center;
+    }
+    .episode-card__thumb {
+      width: 180px;
+      height: 100px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .episode-card__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .episode-card__thumb-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.3);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      font-size: 24px;
+    }
+    .episode-card:hover .episode-card__thumb-play { opacity: 1; }
+    .episode-card__info { flex: 1; }
+    .episode-card__title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .episode-card__duration {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-sm);
+    }
+    .episode-card__desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @media (max-width: 768px) {
+      .episode-card {
+        flex-wrap: wrap;
+      }
+      .episode-card__thumb {
+        width: 140px;
+        height: 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <a href="index.html" class="nav__logo">
+      <div class="nav__logo-icon">▶</div>
+      <div class="nav__logo-text">Feel <span>Free</span></div>
+    </a>
+    <div class="nav__links">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="search.html" class="nav__link">Explore</a>
+      <a href="mylist.html" class="nav__link">My List</a>
+      <a href="subscription.html" class="nav__link">Premium</a>
+    </div>
+    <div class="nav__actions">
+      <a href="search.html" class="nav__search-btn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </a>
+      <a href="profiles.html" class="nav__profile">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#7C3AED,#EC4899);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;">A</div>
+      </a>
+      <button class="nav__mobile-toggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Backdrop -->
+  <div class="movie-detail">
+    <div class="movie-detail__backdrop">
+      <img class="movie-detail__backdrop-img" src="https://picsum.photos/seed/backdrop1/1920/1080" alt="The Last Frontier backdrop" loading="eager">
+    </div>
+
+    <!-- Movie Info -->
+    <div class="movie-detail__info animate-fadeInUp">
+      <div class="movie-detail__poster-wrap">
+        <img class="movie-detail__poster" src="https://picsum.photos/seed/poster1/260/390" alt="The Last Frontier poster">
+      </div>
+
+      <div class="movie-detail__content">
+        <div class="movie-detail__genres">
+          <span class="movie-detail__genre">Sci-Fi</span>
+          <span class="movie-detail__genre">Drama</span>
+          <span class="movie-detail__genre">Adventure</span>
+        </div>
+
+        <h1 class="movie-detail__title">The Last Frontier</h1>
+
+        <div class="movie-detail__meta">
+          <span class="movie-detail__rating">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            9.2
+          </span>
+          <span>2024</span>
+          <span>2h 18min</span>
+          <span style="background:rgba(124,58,237,0.2);padding:2px 10px;border-radius:4px;font-size:0.75rem;font-weight:600;">4K HDR</span>
+          <span style="background:rgba(16,185,129,0.2);padding:2px 10px;border-radius:4px;font-size:0.75rem;font-weight:600;color:#10B981;">CC</span>
+        </div>
+
+        <p class="movie-detail__synopsis">
+          In a world where the boundaries between reality and technology blur, one astronaut's journey to the edge of the universe reveals the greatest mystery of all — what it means to be human. As Commander Elena Vasquez ventures beyond the known frontier, she discovers an ancient signal that could change everything humanity knows about its place in the cosmos. With time running out and impossible choices ahead, she must decide between her mission and the fate of those she left behind.
+        </p>
+
+        <div class="movie-detail__actions">
+          <a href="player.html" class="btn btn--primary btn--lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Play
+          </a>
+          <button class="btn btn--secondary" onclick="showNotification('Added to My List!')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            My List
+          </button>
+          <button class="btn btn--secondary btn--icon" onclick="showNotification('Link copied!')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+          <button class="btn btn--secondary btn--icon" onclick="showNotification('Downloaded for offline!')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cast -->
+  <section class="cast-section">
+    <div class="content-section__header" style="padding:0;">
+      <h2 class="content-section__title">Cast & Crew</h2>
+    </div>
+    <div class="cast-grid" style="margin-top:var(--space-lg);">
+      <div class="cast-card">
+        <div class="cast-card__avatar"><img src="https://picsum.photos/seed/cast1/80/80" alt=""></div>
+        <div class="cast-card__name">Elena Vasquez</div>
+        <div class="cast-card__role">Commander</div>
+      </div>
+      <div class="cast-card">
+        <div class="cast-card__avatar"><img src="https://picsum.photos/seed/cast2/80/80" alt=""></div>
+        <div class="cast-card__name">James Chen</div>
+        <div class="cast-card__role">Dr. Patel</div>
+      </div>
+      <div class="cast-card">
+        <div class="cast-card__avatar"><img src="https://picsum.photos/seed/cast3/80/80" alt=""></div>
+        <div class="cast-card__name">Maria Santos</div>
+        <div class="cast-card__role">Lt. Rivera</div>
+      </div>
+      <div class="cast-card">
+        <div class="cast-card__avatar"><img src="https://picsum.photos/seed/cast4/80/80" alt=""></div>
+        <div class="cast-card__name">David Kim</div>
+        <div class="cast-card__role">AI Core</div>
+      </div>
+      <div class="cast-card">
+        <div class="cast-card__avatar"><img src="https://picsum.photos/seed/cast5/80/80" alt=""></div>
+        <div class="cast-card__name">Lisa Okafor</div>
+        <div class="cast-card__role">Director</div>
+      </div>
+      <div class="cast-card">
+        <div class="cast-card__avatar"><img src="https://picsum.photos/seed/cast6/80/80" alt=""></div>
+        <div class="cast-card__name">Tom Wright</div>
+        <div class="cast-card__role">Admiral</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <div class="detail-tabs">
+    <div class="detail-tab active" onclick="this.parentElement.querySelectorAll('.detail-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active');">Episodes</div>
+    <div class="detail-tab" onclick="this.parentElement.querySelectorAll('.detail-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active');">Trailers</div>
+    <div class="detail-tab" onclick="this.parentElement.querySelectorAll('.detail-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active');">More Like This</div>
+  </div>
+
+  <!-- Episodes -->
+  <div class="episodes-list">
+    <a href="player.html" class="episode-card">
+      <div class="episode-card__num">1</div>
+      <div class="episode-card__thumb">
+        <img src="https://picsum.photos/seed/ep1/180/100" alt="">
+        <div class="episode-card__thumb-play">▶</div>
+      </div>
+      <div class="episode-card__info">
+        <div class="episode-card__title">Launch Day</div>
+        <div class="episode-card__duration">52 min</div>
+        <div class="episode-card__desc">Commander Vasquez prepares for the most ambitious deep-space mission in history, but unexpected complications threaten to ground the launch before it begins.</div>
+      </div>
+    </a>
+    <a href="player.html" class="episode-card">
+      <div class="episode-card__num">2</div>
+      <div class="episode-card__thumb">
+        <img src="https://picsum.photos/seed/ep2/180/100" alt="">
+        <div class="episode-card__thumb-play">▶</div>
+      </div>
+      <div class="episode-card__info">
+        <div class="episode-card__title">Beyond the Belt</div>
+        <div class="episode-card__duration">48 min</div>
+        <div class="episode-card__desc">The crew navigates the treacherous asteroid belt while Dr. Patel discovers an anomalous signal emanating from an unknown source deep in space.</div>
+      </div>
+    </a>
+    <a href="player.html" class="episode-card">
+      <div class="episode-card__num">3</div>
+      <div class="episode-card__thumb">
+        <img src="https://picsum.photos/seed/ep3/180/100" alt="">
+        <div class="episode-card__thumb-play">▶</div>
+      </div>
+      <div class="episode-card__info">
+        <div class="episode-card__title">First Contact</div>
+        <div class="episode-card__duration">55 min</div>
+        <div class="episode-card__desc">As the ship approaches the signal source, reality begins to warp around them. The crew must face the impossible — they are not alone in the universe.</div>
+      </div>
+    </a>
+    <a href="player.html" class="episode-card">
+      <div class="episode-card__num">4</div>
+      <div class="episode-card__thumb">
+        <img src="https://picsum.photos/seed/ep4/180/100" alt="">
+        <div class="episode-card__thumb-play">▶</div>
+      </div>
+      <div class="episode-card__info">
+        <div class="episode-card__title">The Choice</div>
+        <div class="episode-card__duration">58 min</div>
+        <div class="episode-card__desc">Elena faces an impossible dilemma: continue the mission that could save humanity, or return home to prevent a catastrophe that threatens everything she loves.</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Similar Titles -->
+  <section class="content-section">
+    <div class="content-section__header">
+      <h2 class="content-section__title">More Like This</h2>
+    </div>
+    <div class="content-row stagger">
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/sim1/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Nebula Rising</div><div class="card__meta"><span>★ 9.1</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/sim2/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Starborn</div><div class="card__meta"><span>★ 9.0</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/sim3/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Digital Horizon</div><div class="card__meta"><span>★ 7.9</span><span>2024</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/sim4/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Chrono Wars</div><div class="card__meta"><span>★ 8.5</span><span>2023</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/sim5/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Rift Walker</div><div class="card__meta"><span>★ 8.3</span><span>2023</span></div></div><div class="card__play-btn">▶</div></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__content">
+      <div>
+        <div class="footer__col-title">Company</div>
+        <a href="#" class="footer__link">About Us</a>
+        <a href="#" class="footer__link">Careers</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Support</div>
+        <a href="#" class="footer__link">Help Center</a>
+        <a href="#" class="footer__link">Contact Us</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Legal</div>
+        <a href="#" class="footer__link">Terms of Service</a>
+        <a href="#" class="footer__link">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2024 Feel Free. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

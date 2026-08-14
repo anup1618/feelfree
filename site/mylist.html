@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your watchlist — saved movies and series on Feel Free.">
+  <title>My List — Feel Free</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .content-grid .card { width: 100%; }
+    .content-grid .card__poster { width: 100%; }
+    .empty-state {
+      text-align: center;
+      padding: var(--space-4xl) var(--space-xl);
+      display: none;
+    }
+    .empty-state__icon { font-size: 64px; margin-bottom: var(--space-xl); opacity: 0.5; }
+    .empty-state__title {
+      font-family: var(--font-primary);
+      font-size: var(--font-size-2xl);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+    }
+    .empty-state__text {
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-xl);
+    }
+    .mylist-page__sort .btn.active {
+      background: var(--color-primary);
+      color: white;
+    }
+    .remove-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 20;
+      width: 30px;
+      height: 30px;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all var(--transition-fast);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .card:hover .remove-btn { opacity: 1; }
+    .remove-btn:hover { background: var(--color-danger); }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <a href="index.html" class="nav__logo">
+      <div class="nav__logo-icon">▶</div>
+      <div class="nav__logo-text">Feel <span>Free</span></div>
+    </a>
+    <div class="nav__links">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="search.html" class="nav__link">Explore</a>
+      <a href="mylist.html" class="nav__link active">My List</a>
+      <a href="subscription.html" class="nav__link">Premium</a>
+    </div>
+    <div class="nav__actions">
+      <a href="search.html" class="nav__search-btn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </a>
+      <a href="profiles.html" class="nav__profile">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#7C3AED,#EC4899);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;">A</div>
+      </a>
+      <button class="nav__mobile-toggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- My List Page -->
+  <main class="mylist-page">
+    <div class="mylist-page__header">
+      <h1 class="mylist-page__title">My List</h1>
+      <div class="mylist-page__sort">
+        <button class="btn btn--sm btn--secondary active">All</button>
+        <button class="btn btn--sm btn--secondary">Movies</button>
+        <button class="btn btn--sm btn--secondary">Series</button>
+      </div>
+    </div>
+
+    <div class="content-grid stagger" id="mylist-grid">
+      <div class="card" style="position:relative;">
+        <button class="remove-btn" onclick="this.parentElement.remove();showNotification('Removed from list');" title="Remove">✕</button>
+        <a href="movie.html"><img class="card__poster" src="https://picsum.photos/seed/ml1/200/300" alt="" loading="lazy"></a>
+        <div class="card__overlay"><div class="card__title">The Last Frontier</div><div class="card__meta"><span>★ 9.2</span><span>Series</span></div></div>
+        <div class="card__play-btn">▶</div>
+      </div>
+      <div class="card" style="position:relative;">
+        <button class="remove-btn" onclick="this.parentElement.remove();showNotification('Removed from list');" title="Remove">✕</button>
+        <a href="movie.html"><img class="card__poster" src="https://picsum.photos/seed/ml2/200/300" alt="" loading="lazy"></a>
+        <div class="card__overlay"><div class="card__title">Nebula Rising</div><div class="card__meta"><span>★ 9.1</span><span>Movie</span></div></div>
+        <div class="card__play-btn">▶</div>
+      </div>
+      <div class="card" style="position:relative;">
+        <button class="remove-btn" onclick="this.parentElement.remove();showNotification('Removed from list');" title="Remove">✕</button>
+        <a href="movie.html"><img class="card__poster" src="https://picsum.photos/seed/ml3/200/300" alt="" loading="lazy"></a>
+        <div class="card__overlay"><div class="card__title">Crimson Tide</div><div class="card__meta"><span>★ 9.1</span><span>Movie</span></div></div>
+        <div class="card__play-btn">▶</div>
+      </div>
+      <div class="card" style="position:relative;">
+        <button class="remove-btn" onclick="this.parentElement.remove();showNotification('Removed from list');" title="Remove">✕</button>
+        <a href="movie.html"><img class="card__poster" src="https://picsum.photos/seed/ml4/200/300" alt="" loading="lazy"></a>
+        <div class="card__overlay"><div class="card__title">The Forgotten Kingdom</div><div class="card__meta"><span>★ 9.3</span><span>Series</span></div></div>
+        <div class="card__play-btn">▶</div>
+      </div>
+      <div class="card" style="position:relative;">
+        <button class="remove-btn" onclick="this.parentElement.remove();showNotification('Removed from list');" title="Remove">✕</button>
+        <a href="movie.html"><img class="card__poster" src="https://picsum.photos/seed/ml5/200/300" alt="" loading="lazy"></a>
+        <div class="card__overlay"><div class="card__title">Midnight Bloom</div><div class="card__meta"><span>★ 9.0</span><span>Movie</span></div></div>
+        <div class="card__play-btn">▶</div>
+      </div>
+      <div class="card" style="position:relative;">
+        <button class="remove-btn" onclick="this.parentElement.remove();showNotification('Removed from list');" title="Remove">✕</button>
+        <a href="movie.html"><img class="card__poster" src="https://picsum.photos/seed/ml6/200/300" alt="" loading="lazy"></a>
+        <div class="card__overlay"><div class="card__title">Starborn</div><div class="card__meta"><span>★ 9.0</span><span>Series</span></div></div>
+        <div class="card__play-btn">▶</div>
+      </div>
+      <div class="card" style="position:relative;">
+        <button class="remove-btn" onclick="this.parentElement.remove();showNotification('Removed from list');" title="Remove">✕</button>
+        <a href="movie.html"><img class="card__poster" src="https://picsum.photos/seed/ml7/200/300" alt="" loading="lazy"></a>
+        <div class="card__overlay"><div class="card__title">Dark Matter</div><div class="card__meta"><span>★ 8.8</span><span>Movie</span></div></div>
+        <div class="card__play-btn">▶</div>
+      </div>
+      <div class="card" style="position:relative;">
+        <button class="remove-btn" onclick="this.parentElement.remove();showNotification('Removed from list');" title="Remove">✕</button>
+        <a href="movie.html"><img class="card__poster" src="https://picsum.photos/seed/ml8/200/300" alt="" loading="lazy"></a>
+        <div class="card__overlay"><div class="card__title">The Verdict</div><div class="card__meta"><span>★ 9.2</span><span>Series</span></div></div>
+        <div class="card__play-btn">▶</div>
+      </div>
+    </div>
+
+    <!-- Empty State (hidden by default) -->
+    <div class="empty-state" id="empty-state">
+      <div class="empty-state__icon">📺</div>
+      <h2 class="empty-state__title">Your list is empty</h2>
+      <p class="empty-state__text">Browse our catalog and add movies and series to watch later.</p>
+      <a href="search.html" class="btn btn--primary">Explore Now</a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__bottom">
+      <span>© 2024 Feel Free. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Sort buttons
+    document.querySelectorAll('.mylist-page__sort .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mylist-page__sort .btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

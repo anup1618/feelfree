@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Choose your Feel Free plan — Basic, Standard, or Premium. Unlimited streaming.">
+  <title>Subscription & Payment — Feel Free</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .sub-hero {
+      position: relative;
+      padding-bottom: var(--space-4xl);
+    }
+    .sub-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(124,58,237,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .billing-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-3xl);
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+    .billing-toggle__pill {
+      width: 52px;
+      height: 28px;
+      background: var(--color-primary);
+      border-radius: var(--radius-full);
+      position: relative;
+      cursor: pointer;
+    }
+    .billing-toggle__pill::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      background: white;
+      border-radius: var(--radius-full);
+      transition: transform var(--transition-fast);
+    }
+    .billing-toggle__save {
+      padding: 2px 10px;
+      background: rgba(16,185,129,0.15);
+      color: var(--color-accent-green);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-xs);
+      font-weight: 600;
+    }
+    .payment-section {
+      max-width: 600px;
+      margin: var(--space-4xl) auto;
+      padding: 0 var(--content-padding);
+    }
+    .payment-section__title {
+      font-family: var(--font-primary);
+      font-size: var(--font-size-2xl);
+      font-weight: 700;
+      margin-bottom: var(--space-xl);
+    }
+    .payment-methods {
+      display: flex;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .payment-method {
+      flex: 1;
+      padding: var(--space-lg);
+      background: var(--color-bg-surface);
+      border: var(--border-subtle);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-size: var(--font-size-sm);
+      font-weight: 500;
+    }
+    .payment-method:hover,
+    .payment-method.active {
+      border-color: var(--color-primary);
+      background: rgba(124,58,237,0.1);
+    }
+    .payment-method__icon {
+      font-size: 28px;
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+    .payment-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .payment-form__row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+    .faq-section {
+      max-width: 800px;
+      margin: var(--space-4xl) auto;
+      padding: 0 var(--content-padding);
+    }
+    .faq-section__title {
+      font-family: var(--font-primary);
+      font-size: var(--font-size-2xl);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: var(--space-2xl);
+    }
+    .faq-item {
+      border: var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-md);
+      overflow: hidden;
+    }
+    .faq-item__question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-lg);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition-fast);
+    }
+    .faq-item__question:hover {
+      background: var(--color-bg-glass);
+    }
+    .faq-item__answer {
+      padding: 0 var(--space-lg) var(--space-lg);
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      display: none;
+    }
+    .faq-item.open .faq-item__answer {
+      display: block;
+    }
+    .faq-item__icon {
+      font-size: 20px;
+      color: var(--color-text-muted);
+      transition: transform var(--transition-fast);
+    }
+    .faq-item.open .faq-item__icon {
+      transform: rotate(45deg);
+    }
+    .guarantee {
+      text-align: center;
+      padding: var(--space-3xl) var(--content-padding);
+      margin-bottom: var(--space-3xl);
+    }
+    .guarantee__icon {
+      font-size: 48px;
+      margin-bottom: var(--space-md);
+    }
+    .guarantee__title {
+      font-family: var(--font-primary);
+      font-size: var(--font-size-xl);
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+    }
+    .guarantee__text {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-sm);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <a href="index.html" class="nav__logo">
+      <div class="nav__logo-icon">▶</div>
+      <div class="nav__logo-text">Feel <span>Free</span></div>
+    </a>
+    <div class="nav__links">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="search.html" class="nav__link">Explore</a>
+      <a href="mylist.html" class="nav__link">My List</a>
+      <a href="subscription.html" class="nav__link active">Premium</a>
+    </div>
+    <div class="nav__actions">
+      <a href="search.html" class="nav__search-btn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </a>
+      <a href="profiles.html" class="nav__profile">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#7C3AED,#EC4899);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;">A</div>
+      </a>
+      <button class="nav__mobile-toggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Subscription Page -->
+  <main class="subscription-page sub-hero">
+    <div class="subscription-page__header">
+      <h1 class="subscription-page__title">Choose Your <span class="text-gradient">Plan</span></h1>
+      <p class="subscription-page__subtitle">Unlimited movies, series, and originals. Watch anywhere, cancel anytime.</p>
+    </div>
+
+    <!-- Billing Toggle -->
+    <div class="billing-toggle">
+      <span>Monthly</span>
+      <div class="billing-toggle__pill" id="billing-toggle"></div>
+      <span>Annual</span>
+      <span class="billing-toggle__save">Save 20%</span>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="pricing-grid">
+      <!-- Basic -->
+      <div class="pricing-card">
+        <div class="pricing-card__name">Basic</div>
+        <div class="pricing-card__price">₹149<span>/mo</span></div>
+        <div class="pricing-card__period">Billed monthly</div>
+        <div class="pricing-card__features">
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>720p HD streaming</span>
+          </div>
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>Watch on 1 device</span>
+          </div>
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>Ad-supported</span>
+          </div>
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>Limited downloads</span>
+          </div>
+        </div>
+        <button class="btn btn--secondary pricing-card__btn" onclick="showNotification('Basic plan selected!')">Get Basic</button>
+      </div>
+
+      <!-- Standard (Featured) -->
+      <div class="pricing-card pricing-card--featured">
+        <div class="pricing-card__badge">Most Popular</div>
+        <div class="pricing-card__name">Standard</div>
+        <div class="pricing-card__price">₹399<span>/mo</span></div>
+        <div class="pricing-card__period">Billed monthly</div>
+        <div class="pricing-card__features">
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>1080p Full HD streaming</span>
+          </div>
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>Watch on 3 devices</span>
+          </div>
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>Ad-free experience</span>
+          </div>
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>Download up to 30 titles</span>
+          </div>
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>3 user profiles</span>
+          </div>
+        </div>
+        <button class="btn btn--primary pricing-card__btn" onclick="showNotification('Standard plan selected!')">Get Standard</button>
+      </div>
+
+      <!-- Premium -->
+      <div class="pricing-card">
+        <div class="pricing-card__name">Premium</div>
+        <div class="pricing-card__price">₹699<span>/mo</span></div>
+        <div class="pricing-card__period">Billed monthly</div>
+        <div class="pricing-card__features">
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>4K Ultra HD + HDR</span>
+          </div>
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>Watch on 5 devices</span>
+          </div>
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>Ad-free + Dolby Atmos</span>
+          </div>
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>Unlimited downloads</span>
+          </div>
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>5 user profiles</span>
+          </div>
+          <div class="pricing-card__feature">
+            <span class="pricing-card__feature-icon">✓</span>
+            <span>Early access to originals</span>
+          </div>
+        </div>
+        <button class="btn btn--secondary pricing-card__btn" onclick="showNotification('Premium plan selected!')">Get Premium</button>
+      </div>
+    </div>
+
+    <!-- Guarantee -->
+    <div class="guarantee">
+      <div class="guarantee__icon">🛡️</div>
+      <div class="guarantee__title">30-Day Money Back Guarantee</div>
+      <div class="guarantee__text">Not happy? Get a full refund within the first 30 days. No questions asked.</div>
+    </div>
+
+    <!-- Payment Section -->
+    <section class="payment-section" id="payment-section">
+      <h2 class="payment-section__title">Payment Method</h2>
+
+      <div class="payment-methods">
+        <div class="payment-method active" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(m=>m.classList.remove('active'));this.classList.add('active');">
+          <span class="payment-method__icon">💳</span>
+          Card
+        </div>
+        <div class="payment-method" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(m=>m.classList.remove('active'));this.classList.add('active');">
+          <span class="payment-method__icon">📱</span>
+          UPI
+        </div>
+        <div class="payment-method" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(m=>m.classList.remove('active'));this.classList.add('active');">
+          <span class="payment-method__icon">🏦</span>
+          Net Banking
+        </div>
+      </div>
+
+      <form class="payment-form" onsubmit="event.preventDefault();showNotification('Payment successful! Welcome to Feel Free!');">
+        <div class="form-group">
+          <label class="form-group__label" for="card-name">Cardholder Name</label>
+          <input type="text" class="form-group__input" id="card-name" placeholder="Full name on card">
+        </div>
+        <div class="form-group">
+          <label class="form-group__label" for="card-number">Card Number</label>
+          <input type="text" class="form-group__input" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+        </div>
+        <div class="payment-form__row">
+          <div class="form-group">
+            <label class="form-group__label" for="card-expiry">Expiry Date</label>
+            <input type="text" class="form-group__input" id="card-expiry" placeholder="MM/YY" maxlength="5">
+          </div>
+          <div class="form-group">
+            <label class="form-group__label" for="card-cvv">CVV</label>
+            <input type="password" class="form-group__input" id="card-cvv" placeholder="•••" maxlength="4">
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg" style="width:100%;">
+          Subscribe Now — ₹399/mo
+        </button>
+      </form>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <h2 class="faq-section__title">Frequently Asked Questions</h2>
+
+      <div class="faq-item open">
+        <div class="faq-item__question" onclick="this.parentElement.classList.toggle('open');">
+          <span>Can I cancel my subscription anytime?</span>
+          <span class="faq-item__icon">+</span>
+        </div>
+        <div class="faq-item__answer">
+          Yes! You can cancel your subscription at any time from your account settings. Your access will continue until the end of your billing period.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-item__question" onclick="this.parentElement.classList.toggle('open');">
+          <span>What devices can I watch on?</span>
+          <span class="faq-item__icon">+</span>
+        </div>
+        <div class="faq-item__answer">
+          Feel Free is available on smartphones, tablets, laptops, smart TVs, gaming consoles, and streaming devices like Chromecast and Fire TV Stick.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-item__question" onclick="this.parentElement.classList.toggle('open');">
+          <span>Can I download content for offline viewing?</span>
+          <span class="faq-item__icon">+</span>
+        </div>
+        <div class="faq-item__answer">
+          Yes! Standard and Premium plans allow you to download content for offline viewing. Basic plan has limited download options.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-item__question" onclick="this.parentElement.classList.toggle('open');">
+          <span>Is there a free trial?</span>
+          <span class="faq-item__icon">+</span>
+        </div>
+        <div class="faq-item__answer">
+          We offer a 7-day free trial for all new subscribers. You won't be charged until the trial period ends, and you can cancel anytime during the trial.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__bottom">
+      <span>© 2024 Feel Free. All rights reserved.</span>
+      <span>Secure payments powered by Stripe</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Who's watching? Select your profile to continue on Feel Free.">
+  <title>Who's Watching? — Feel Free</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .profiles__manage-btn {
+      margin-top: var(--space-md);
+    }
+    .profile-card__avatar--gradient {
+      color: white;
+    }
+    .profiles__logo {
+      margin-bottom: var(--space-3xl);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-primary);
+      font-size: var(--font-size-2xl);
+      font-weight: 800;
+    }
+    .profiles__logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--gradient-primary);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .profiles__logo span {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    @keyframes profilePop {
+      0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .profile-card {
+      animation: profilePop 0.5s ease-out both;
+    }
+    .profile-card:nth-child(1) { animation-delay: 0.1s; }
+    .profile-card:nth-child(2) { animation-delay: 0.2s; }
+    .profile-card:nth-child(3) { animation-delay: 0.3s; }
+    .profile-card:nth-child(4) { animation-delay: 0.4s; }
+    .profile-card:nth-child(5) { animation-delay: 0.5s; }
+  </style>
+</head>
+<body>
+  <main class="profiles" id="profiles-page">
+    <!-- Logo -->
+    <div class="profiles__logo">
+      <div class="profiles__logo-icon">▶</div>
+      <div>Feel <span>Free</span></div>
+    </div>
+
+    <h1 class="profiles__title">Who's Watching?</h1>
+
+    <div class="profiles__grid" id="profiles-grid">
+      <!-- Profile 1 -->
+      <a href="index.html" class="profile-card">
+        <div class="profile-card__avatar profile-card__avatar--gradient" style="background: linear-gradient(135deg, #7C3AED, #EC4899);">
+          A
+        </div>
+        <span class="profile-card__name">Anup</span>
+      </a>
+
+      <!-- Profile 2 -->
+      <a href="index.html" class="profile-card">
+        <div class="profile-card__avatar profile-card__avatar--gradient" style="background: linear-gradient(135deg, #06B6D4, #10B981);">
+          S
+        </div>
+        <span class="profile-card__name">Sarah</span>
+      </a>
+
+      <!-- Profile 3 -->
+      <a href="index.html" class="profile-card">
+        <div class="profile-card__avatar profile-card__avatar--gradient" style="background: linear-gradient(135deg, #F59E0B, #EF4444);">
+          R
+        </div>
+        <span class="profile-card__name">Ravi</span>
+      </a>
+
+      <!-- Profile 4 -->
+      <a href="index.html" class="profile-card">
+        <div class="profile-card__avatar profile-card__avatar--gradient" style="background: linear-gradient(135deg, #3B82F6, #8B5CF6);">
+          K
+        </div>
+        <span class="profile-card__name">Kids</span>
+      </a>
+
+      <!-- Add Profile -->
+      <a href="edit-profile.html" class="profile-card profile-card--add">
+        <div class="profile-card__avatar">+</div>
+        <span class="profile-card__name">Add Profile</span>
+      </a>
+    </div>
+
+    <a href="account.html" class="btn btn--ghost profiles__manage-btn">Manage Profiles</a>
+  </main>
+</body>
+</html>

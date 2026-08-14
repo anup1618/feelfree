@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search and explore movies, series, and documentaries on Feel Free.">
+  <title>Search & Explore — Feel Free</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .search-hero {
+      text-align: center;
+      padding-top: var(--space-3xl);
+      margin-bottom: var(--space-2xl);
+    }
+    .search-hero__title {
+      font-family: var(--font-primary);
+      font-size: clamp(2rem, 4vw, var(--font-size-4xl));
+      font-weight: 800;
+      margin-bottom: var(--space-md);
+    }
+    .search-hero__subtitle {
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-2xl);
+    }
+    .search-results-count {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-xl);
+    }
+    .content-grid .card {
+      width: 100%;
+    }
+    .content-grid .card__poster {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <a href="index.html" class="nav__logo">
+      <div class="nav__logo-icon">▶</div>
+      <div class="nav__logo-text">Feel <span>Free</span></div>
+    </a>
+    <div class="nav__links">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="search.html" class="nav__link active">Explore</a>
+      <a href="mylist.html" class="nav__link">My List</a>
+      <a href="subscription.html" class="nav__link">Premium</a>
+    </div>
+    <div class="nav__actions">
+      <a href="profiles.html" class="nav__profile">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#7C3AED,#EC4899);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;">A</div>
+      </a>
+      <button class="nav__mobile-toggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Search Page -->
+  <main class="search-page">
+    <div class="search-hero">
+      <h1 class="search-hero__title">Search & <span class="text-gradient">Explore</span></h1>
+      <p class="search-hero__subtitle">Discover your next favorite movie or series</p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar" id="search-bar">
+      <svg class="search-bar__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" class="search-bar__input" placeholder="Search movies, series, actors..." id="search-input" autofocus>
+    </div>
+
+    <!-- Genre Tags -->
+    <div class="genre-tags" id="genre-tags">
+      <button class="genre-tag active">All</button>
+      <button class="genre-tag">Action</button>
+      <button class="genre-tag">Comedy</button>
+      <button class="genre-tag">Drama</button>
+      <button class="genre-tag">Sci-Fi</button>
+      <button class="genre-tag">Horror</button>
+      <button class="genre-tag">Romance</button>
+      <button class="genre-tag">Thriller</button>
+      <button class="genre-tag">Documentary</button>
+      <button class="genre-tag">Animation</button>
+      <button class="genre-tag">Fantasy</button>
+      <button class="genre-tag">Mystery</button>
+    </div>
+
+    <!-- Results Grid -->
+    <div class="search-results-count" id="results-count">Showing 18 titles</div>
+
+    <div class="content-grid stagger" id="results-grid">
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s1/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Shadow Walker</div><div class="card__meta"><span>★ 8.7</span><span>Action</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s2/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Crimson Tide</div><div class="card__meta"><span>★ 9.1</span><span>Drama</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s3/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Lunar Eclipse</div><div class="card__meta"><span>★ 8.4</span><span>Sci-Fi</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s4/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">The Architect</div><div class="card__meta"><span>★ 8.9</span><span>Thriller</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s5/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Velocity</div><div class="card__meta"><span>★ 7.8</span><span>Action</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s6/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Midnight Bloom</div><div class="card__meta"><span>★ 9.0</span><span>Romance</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s7/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Nebula Rising</div><div class="card__meta"><span>★ 9.1</span><span>Sci-Fi</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s8/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Inferno Rising</div><div class="card__meta"><span>★ 7.9</span><span>Action</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s9/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">The Silent Code</div><div class="card__meta"><span>★ 8.3</span><span>Mystery</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s10/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Aurora Borealis</div><div class="card__meta"><span>★ 8.7</span><span>Drama</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s11/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Ocean's Whisper</div><div class="card__meta"><span>★ 8.1</span><span>Documentary</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s12/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Dark Matter</div><div class="card__meta"><span>★ 8.8</span><span>Sci-Fi</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s13/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">The Forgotten Kingdom</div><div class="card__meta"><span>★ 9.3</span><span>Fantasy</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s14/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Edge of Eternity</div><div class="card__meta"><span>★ 8.6</span><span>Sci-Fi</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s15/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Thunder Strike</div><div class="card__meta"><span>★ 8.0</span><span>Action</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s16/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Wild Horizons</div><div class="card__meta"><span>★ 7.6</span><span>Documentary</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s17/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">Starborn</div><div class="card__meta"><span>★ 9.0</span><span>Fantasy</span></div></div><div class="card__play-btn">▶</div></a>
+      <a href="movie.html" class="card"><img class="card__poster" src="https://picsum.photos/seed/s18/200/300" alt="" loading="lazy"><div class="card__overlay"><div class="card__title">The Verdict</div><div class="card__meta"><span>★ 9.2</span><span>Drama</span></div></div><div class="card__play-btn">▶</div></a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__bottom">
+      <span>© 2024 Feel Free. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
